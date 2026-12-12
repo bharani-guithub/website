@@ -37,13 +37,32 @@ toggleButton.addEventListener('click', function () {
   applyTheme(!document.body.classList.contains('dark-mode'));
 });
 
-// ----- CONTACT FORM -----
-function handleSubmit(e) {
+// ----- CONTACT FORM (Netlify Forms) -----
+const contactForm = document.querySelector('.contact-form');
+
+contactForm.addEventListener('submit', async function (e) {
   e.preventDefault();
   const msg = document.getElementById('form-msg');
-  msg.textContent = '✅ Thanks! Message received. I\'ll get back to you soon.';
-  e.target.reset();
-}
+  const button = contactForm.querySelector('button[type="submit"]');
+
+  button.disabled = true;
+  msg.textContent = 'Sending...';
+
+  try {
+    const response = await fetch('/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams(new FormData(contactForm)).toString()
+    });
+    if (!response.ok) throw new Error('Request failed: ' + response.status);
+    msg.textContent = '✅ Thanks! Message received. I\'ll get back to you soon.';
+    contactForm.reset();
+  } catch (err) {
+    msg.textContent = '⚠️ Sorry, your message could not be sent. Please try again later.';
+  } finally {
+    button.disabled = false;
+  }
+});
 
 // ----- SMOOTH ACTIVE NAV HIGHLIGHT -----
 const sections = document.querySelectorAll('section[id]');
