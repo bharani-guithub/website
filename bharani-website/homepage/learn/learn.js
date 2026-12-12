@@ -6,14 +6,17 @@
 
 // ----- theme (shared with the homepage) -----
 const toggleButton = document.getElementById('theme-toggle');
-function applyTheme(light) {
-  document.body.classList.toggle('light-mode', light);
-  toggleButton.textContent = light ? '🌙' : '☀️';
-  toggleButton.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
-  localStorage.setItem('theme', light ? 'light' : 'dark');
+function applyTheme(dark) {
+  document.body.classList.toggle('dark-mode', dark);
+  toggleButton.textContent = dark ? '☀️' : '🌙';
+  toggleButton.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+  localStorage.setItem('theme-v2', dark ? 'dark' : 'light');
 }
-applyTheme(localStorage.getItem('theme') === 'light');
-toggleButton.addEventListener('click', () => applyTheme(!document.body.classList.contains('light-mode')));
+
+// Light is the default; dark only if the visitor chose it
+applyTheme(localStorage.getItem('theme-v2') === 'dark');
+
+toggleButton.addEventListener('click', () => applyTheme(!document.body.classList.contains('dark-mode')));
 
 // ----- helpers -----
 const el = (tag, cls, text) => {

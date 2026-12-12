@@ -1,6 +1,6 @@
 /* ============================================
    style.css — Bharani Kumar Velakaturi
-   Dark by default; body.light-mode switches to light.
+   Light by default; body.dark-mode switches to dark.
    ============================================ */
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -12,37 +12,39 @@
   --nav-h:     68px;
   --radius:    18px;
 
-  --bg:        #0c0a09;
-  --bg-soft:   #141110;
-  --surface:   #1a1614;
-  --border:    rgba(255, 255, 255, 0.08);
-  --border-2:  rgba(255, 255, 255, 0.14);
-  --text:      #f6f1ea;
-  --body:      #c9c1b8;
-  --muted:     #9b928a;
-  --accent:    #f59e0b;
-  --accent-2:  #fb7185;
-  --accent-ink:#1c1208;
-  --string:    rgba(231, 222, 210, 0.38);
-  --glow-a:    rgba(245, 158, 11, 0.16);
-  --glow-b:    rgba(251, 113, 133, 0.10);
+  /* Light (default): white, navy text, classic blue accent */
+  --bg:        #ffffff;
+  --bg-soft:   #f5f7fb;
+  --surface:   #ffffff;
+  --border:    rgba(15, 23, 42, 0.10);
+  --border-2:  rgba(15, 23, 42, 0.18);
+  --text:      #0f172a;
+  --body:      #334155;
+  --muted:     #586679;
+  --accent:    #1d4ed8;
+  --accent-2:  #1d4ed8;
+  --accent-ink:#ffffff;
+  --string:    rgba(15, 23, 42, 0.26);
+  --glow-a:    rgba(29, 78, 216, 0.07);
+  --glow-b:    rgba(14, 116, 144, 0.05);
 }
 
-body.light-mode {
-  --bg:        #faf6f0;
-  --bg-soft:   #f3ede4;
-  --surface:   #ffffff;
-  --border:    rgba(28, 25, 23, 0.09);
-  --border-2:  rgba(28, 25, 23, 0.18);
-  --text:      #1c1917;
-  --body:      #44403c;
-  --muted:     #6f6760;
-  --accent:    #c2410c;
-  --accent-2:  #db2777;
-  --accent-ink:#ffffff;
-  --string:    rgba(68, 64, 60, 0.42);
-  --glow-a:    rgba(234, 88, 12, 0.12);
-  --glow-b:    rgba(219, 39, 119, 0.07);
+body.dark-mode {
+  /* Dark: deep navy */
+  --bg:        #0b1220;
+  --bg-soft:   #0f1829;
+  --surface:   #131e34;
+  --border:    rgba(255, 255, 255, 0.09);
+  --border-2:  rgba(255, 255, 255, 0.16);
+  --text:      #e8eef7;
+  --body:      #c2cddd;
+  --muted:     #94a3b8;
+  --accent:    #60a5fa;
+  --accent-2:  #60a5fa;
+  --accent-ink:#0b1220;
+  --string:    rgba(226, 232, 240, 0.30);
+  --glow-a:    rgba(96, 165, 250, 0.10);
+  --glow-b:    rgba(45, 212, 191, 0.05);
 }
 
 html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); }
@@ -62,12 +64,7 @@ body {
 
 .mono { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.04em; color: var(--muted); }
 
-.accent-text {
-  background: linear-gradient(100deg, var(--accent) 10%, var(--accent-2) 90%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
+.accent-text { color: var(--accent); }
 
 a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
   outline: 2px solid var(--accent);
@@ -157,16 +154,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   to { transform: translate3d(4%, 6%, 0) scale(1.08); }
 }
 
-/* subtle grain */
-.hero::after {
-  content: '';
-  position: absolute; inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
-  opacity: 0.05;
-  pointer-events: none;
-  mix-blend-mode: overlay;
-}
-
 .hero-content {
   position: relative;
   z-index: 1;
@@ -232,10 +219,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   background: var(--accent);
   color: var(--accent-ink);
   border: none;
-  box-shadow: 0 10px 30px -10px var(--accent);
+  box-shadow: 0 8px 20px -12px var(--accent);
 }
 .btn-primary span { transition: transform 0.2s; }
-.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 36px -12px var(--accent); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 26px -14px var(--accent); }
 .btn-primary:hover span { transform: translateX(4px); }
 .btn-primary:disabled { opacity: 0.6; cursor: wait; transform: none; }
 
@@ -372,8 +359,8 @@ section { padding: clamp(90px, 12vw, 140px) 24px; }
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  color: #fff;
+  background: var(--accent);
+  color: var(--accent-ink);
   font-family: var(--display);
   font-weight: 700;
   font-size: clamp(1.1rem, 2vw, 1.6rem);
