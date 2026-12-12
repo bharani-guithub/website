@@ -186,6 +186,38 @@ const revealObserver = new IntersectionObserver(entries => {
 }, { threshold: 0.15 });
 document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
+// ----- LATEST ARTICLES (from learn/articles.json) -----
+(async function latestArticles() {
+  const list = document.getElementById('teaser-list');
+  if (!list) return;
+  try {
+    const res = await fetch('learn/articles.json', { cache: 'no-cache' });
+    const articles = (await res.json()).slice(0, 3);
+    articles.forEach(a => {
+      const link = document.createElement('a');
+      link.className = 'teaser-item';
+      link.href = `learn/article.html?a=${encodeURIComponent(a.slug)}`;
+      const cat = document.createElement('span');
+      cat.className = 'teaser-cat';
+      cat.textContent = a.category;
+      const text = document.createElement('div');
+      const h = document.createElement('h3');
+      h.textContent = a.title;
+      const p = document.createElement('p');
+      p.textContent = a.summary;
+      text.append(h, p);
+      const arrow = document.createElement('span');
+      arrow.className = 'teaser-arrow';
+      arrow.setAttribute('aria-hidden', 'true');
+      arrow.textContent = '→';
+      link.append(cat, text, arrow);
+      list.appendChild(link);
+    });
+  } catch (e) {
+    list.closest('section').hidden = true;
+  }
+})();
+
 // ----- PROJECT CARD SPOTLIGHT -----
 document.querySelectorAll('.project-card').forEach(card => {
   card.addEventListener('pointermove', e => {

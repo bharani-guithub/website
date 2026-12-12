@@ -1,0 +1,23 @@
+[
+  {
+    "slug": "fraud-triangle",
+    "title": "The Fraud Triangle: Why Good People Commit Fraud",
+    "category": "Fraud",
+    "summary": "Pressure, opportunity and rationalization: the three conditions behind most occupational fraud, and the red flags each one leaves.",
+    "date": "2026-12-12"
+  },
+  {
+    "slug": "audit-risk-model",
+    "title": "The Audit Risk Model: How Auditors Decide How Much Work to Do",
+    "category": "Auditing",
+    "summary": "Inherent risk, control risk and detection risk, and how assessing the first two tells you how much substantive testing you need.",
+    "date": "2026-12-12"
+  },
+  {
+    "slug": "debits-and-credits",
+    "title": "Debits and Credits, Explained Simply",
+    "category": "Accounting",
+    "summary": "The one equation and one memory trick that make double-entry bookkeeping click, with worked journal entries.",
+    "date": "2026-12-12"
+  }
+]

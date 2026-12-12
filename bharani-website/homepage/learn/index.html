@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0c0a09">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c0a09'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='800' font-size='28' fill='%23f59e0b'%3EBK%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="learn.css">
+  <title>Learn — Bharani Kumar Velakaturi</title>
+  <meta name="description" content="Plain-English articles on accounting, auditing and fraud examination by Bharani Kumar Velakaturi, CPA, CFE.">
+</head>
+<body class="learn-page">
+  <nav class="navbar">
+    <a href="../" class="nav-logo" aria-label="Home">BK<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="../#about">About</a></li>
+      <li><a href="../#experience">Experience</a></li>
+      <li><a href="./" class="active">Learn</a></li>
+      <li><a href="../#contact">Contact</a></li>
+    </ul>
+    <button id="theme-toggle" aria-label="Switch color theme">☀️</button>
+  </nav>
+
+  <main class="learn-main">
+    <header class="learn-hero">
+      <span class="section-label">Learn</span>
+      <h1>Accounting &amp; auditing,<br><span class="accent-text">in plain English.</span></h1>
+      <p class="learn-intro">Short, practical articles to help friends and colleagues build their skills in accounting, auditing and fraud examination.</p>
+    </header>
+
+    <div class="learn-controls">
+      <div class="chips" id="chips" role="group" aria-label="Filter by topic"></div>
+      <label class="search">
+        <span class="visually-hidden">Search articles</span>
+        <input type="search" id="search" placeholder="Search articles…" autocomplete="off">
+      </label>
+    </div>
+
+    <div class="article-list" id="article-list" aria-live="polite"></div>
+    <p class="empty mono" id="empty" hidden>No articles match your search.</p>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 Bharani Kumar Velakaturi</p>
+    <p class="footer-links">
+      <a href="https://www.linkedin.com/in/bharanikumarv" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://github.com/bharani-guithub" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="../">Home</a>
+    </p>
+  </footer>
+  <script src="learn.js"></script>
+</body>
+</html>
