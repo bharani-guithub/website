@@ -1,242 +1,153 @@
 // ============================================
 // script.js — Bharani Kumar Velakaturi
+// Builds the homepage from learn/articles.json:
+// the newest article is featured, then one section per category.
 // ============================================
 
-// ----- CLOCK -----
-function updateClock() {
-  const now = new Date();
-  let hours = now.getHours();
-  const ampm = hours >= 12 ? 'PM' : 'AM';
-  hours = hours % 12 || 12;
-  const pad = n => String(n).padStart(2, '0');
-  document.getElementById('clock').textContent =
-    `local time ${pad(hours)}:${pad(now.getMinutes())}:${pad(now.getSeconds())} ${ampm}`;
+// Short descriptions for each topic section. A new category in
+// articles.json gets its own section automatically, even without one.
+const TOPICS = {
+  Accounting: 'The building blocks: journal entries, financial statements and the rules behind them.',
+  Auditing:   'How auditors plan their work, test the numbers and reach a conclusion.',
+  Fraud:      'How occupational fraud happens, and the warning signs it leaves behind.'
+};
+
+const el = (tag, cls, text) => {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+};
+const slugify = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+const formatDate = iso =>
+  new Date(iso + 'T00:00:00').toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+const readingTime = text => Math.max(1, Math.round(text.trim().split(/\s+/).length / 220));
+const articleUrl = a => `learn/article.html?a=${encodeURIComponent(a.slug)}`;
+
+// The first highlighted line (> ...) in the article, used as the featured pull quote
+function keyIdea(md) {
+  const line = md.split('\n').find(l => l.startsWith('>'));
+  return line ? line.replace(/^>\s*/, '').replace(/\*\*/g, '').trim() : '';
 }
-updateClock();
-setInterval(updateClock, 1000);
 
-// ----- DARK / LIGHT TOGGLE (light is the default) -----
-const toggleButton = document.getElementById('theme-toggle');
-
-function applyTheme(dark) {
-  document.body.classList.toggle('dark-mode', dark);
-  toggleButton.textContent = dark ? '☀️' : '🌙';
-  toggleButton.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
-  localStorage.setItem('theme-v2', dark ? 'dark' : 'light');
+// The article's section headings (## ...), used as a short table of contents
+function headings(md) {
+  return md.split('\n').filter(l => /^##\s/.test(l)).map(l => l.replace(/^##\s*/, '').replace(/\*\*/g, '').trim());
 }
 
-// Light is the default; dark only if the visitor chose it
-applyTheme(localStorage.getItem('theme-v2') === 'dark');
+function contents(a, max) {
+  const ol = el('ol', 'contents');
+  a.sections.slice(0, max).forEach(h => ol.appendChild(el('li', null, h)));
+  return ol;
+}
 
-toggleButton.addEventListener('click', () => applyTheme(!document.body.classList.contains('dark-mode')));
+function meta(a) {
+  const m = el('p', 'meta');
+  m.append(el('span', 'cat', a.category), el('span', null, formatDate(a.date)), el('span', null, `${a.minutes} min read`));
+  return m;
+}
 
-// ----- GUITAR STRINGS -----
-// Six strings across the hero. Move the pointer across them to strum.
-// Sound is off by default; the toggle turns on a plucked-string sound.
-(function strings() {
-  const svg = document.getElementById('strings');
-  const soundBtn = document.getElementById('sound-toggle');
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const NS = 'http://www.w3.org/2000/svg';
-
-  // Standard tuning, low E (top) to high E (bottom)
-  const FREQS = [82.41, 110.0, 146.83, 196.0, 246.94, 329.63];
-  const WIDTHS = [3.2, 2.7, 2.2, 1.7, 1.3, 1.0];
-
-  let W = 0, H = 0;
-  const strs = FREQS.map((f, i) => {
-    const p = document.createElementNS(NS, 'path');
-    p.setAttribute('stroke-width', WIDTHS[i]);
-    p.setAttribute('stroke-linecap', 'round');
-    svg.appendChild(p);
-    return { el: p, y: 0, amp: 0, x: 0, t0: 0, freq: f, wobble: 7 + i * 1.6 };
-  });
-
-  function layout() {
-    W = svg.clientWidth;
-    H = svg.clientHeight;
-    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-    const pad = H * 0.12;
-    strs.forEach((s, i) => {
-      s.y = pad + (i * (H - 2 * pad)) / (strs.length - 1);
-      draw(s, 0);
-    });
+function featuredCard(a) {
+  const link = el('a', 'featured');
+  link.href = articleUrl(a);
+  link.dataset.cat = slugify(a.category);
+  const text = el('div', 'featured-text');
+  text.append(meta(a), el('h2', null, a.title), el('p', 'summary', a.summary), el('span', 'read', 'Read the article'));
+  const side = el('div', 'featured-side');
+  side.setAttribute('aria-hidden', 'true');
+  if (a.idea) {
+    side.append(el('span', 'side-label', 'Key idea'), el('p', 'idea', a.idea));
+  } else if (a.sections.length) {
+    side.append(el('span', 'side-label', 'In this article'), contents(a, 5));
+  } else {
+    side.append(el('span', 'side-label', a.category));
   }
+  link.append(text, side);
+  return link;
+}
 
-  function draw(s, d) {
-    // Quadratic curve bent at the pluck point
-    s.el.setAttribute('d', `M0 ${s.y} Q ${s.x || W / 2} ${s.y + d * 2} ${W} ${s.y}`);
+function card(a, wide) {
+  const link = el('a', wide ? 'card wide' : 'card');
+  link.href = articleUrl(a);
+  const text = el('div', 'card-text');
+  text.append(el('p', 'card-date', `${formatDate(a.date)} · ${a.minutes} min read`), el('h3', null, a.title), el('p', 'card-summary', a.summary));
+  link.append(text);
+  // A topic's only article gets the full width, with its contents beside it
+  if (wide && a.sections.length) {
+    const side = el('div', 'card-side');
+    side.append(el('span', 'side-label', 'In this article'), contents(a, 5));
+    link.append(side);
   }
+  return link;
+}
 
-  let running = false;
-  function tick(now) {
-    let active = false;
-    for (const s of strs) {
-      if (!s.amp) continue;
-      const t = (now - s.t0) / 1000;
-      const decay = Math.exp(-t / 0.55);
-      if (decay < 0.02) {
-        s.amp = 0;
-        s.el.classList.remove('hot');
-        draw(s, 0);
-        continue;
-      }
-      active = true;
-      draw(s, s.amp * decay * Math.cos(2 * Math.PI * s.wobble * t));
-      if (t > 0.25) s.el.classList.remove('hot');
-    }
-    running = active;
-    if (active) requestAnimationFrame(tick);
-  }
-
-  function pluck(s, x, strength, dir) {
-    s.x = Math.max(W * 0.08, Math.min(W * 0.92, x));
-    s.amp = Math.max(-18, Math.min(18, strength * dir));
-    s.t0 = performance.now();
-    s.el.classList.add('hot');
-    playNote(s.freq);
-    if (reduceMotion) {
-      // Just flash the string, no wobble
-      setTimeout(() => s.el.classList.remove('hot'), 250);
-      s.amp = 0;
-      return;
-    }
-    if (!running) { running = true; requestAnimationFrame(tick); }
-  }
-
-  // Detect the pointer crossing a string between two moves
-  let last = null;
-  function local(e) {
-    const r = svg.getBoundingClientRect();
-    return { x: e.clientX - r.left, y: e.clientY - r.top };
-  }
-  svg.addEventListener('pointermove', e => {
-    const p = local(e);
-    if (last) {
-      const dy = p.y - last.y;
-      for (const s of strs) {
-        if ((last.y - s.y) * (p.y - s.y) < 0) {
-          pluck(s, p.x, 6 + Math.min(Math.abs(dy), 30) * 0.4, Math.sign(dy));
-        }
-      }
-    }
-    last = p;
-  });
-  svg.addEventListener('pointerleave', () => { last = null; });
-  svg.addEventListener('pointerdown', e => {
-    const p = local(e);
-    let best = null, dist = 16;
-    for (const s of strs) {
-      const d = Math.abs(s.y - p.y);
-      if (d < dist) { best = s; dist = d; }
-    }
-    if (best) pluck(best, p.x, 12, 1);
-    last = p;
-  });
-
-  // ----- sound: Karplus–Strong plucked string -----
-  let ctx = null, soundOn = false;
-  const buffers = new Map();
-
-  function makeBuffer(freq) {
-    const sr = ctx.sampleRate;
-    const len = Math.floor(sr * 1.6);
-    const buf = ctx.createBuffer(1, len, sr);
-    const out = buf.getChannelData(0);
-    const N = Math.round(sr / freq);
-    for (let i = 0; i < len; i++) {
-      if (i < N) out[i] = Math.random() * 2 - 1;
-      else out[i] = 0.996 * 0.5 * (out[i - N] + out[i - N - 1 < 0 ? 0 : i - N - 1]);
-    }
-    return buf;
-  }
-
-  function playNote(freq) {
-    if (!soundOn || !ctx) return;
-    if (!buffers.has(freq)) buffers.set(freq, makeBuffer(freq));
-    const src = ctx.createBufferSource();
-    src.buffer = buffers.get(freq);
-    const gain = ctx.createGain();
-    gain.gain.value = 0.18;
-    src.connect(gain).connect(ctx.destination);
-    src.start();
-  }
-
-  soundBtn.addEventListener('click', () => {
-    soundOn = !soundOn;
-    if (soundOn && !ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
-    if (ctx && ctx.state === 'suspended') ctx.resume();
-    soundBtn.setAttribute('aria-pressed', String(soundOn));
-    soundBtn.textContent = soundOn ? '🔊 sound on' : '🔇 sound off';
-  });
-
-  window.addEventListener('resize', layout);
-  layout();
-})();
-
-// ----- REVEAL ON SCROLL -----
-const revealObserver = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('in');
-      revealObserver.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.15 });
-document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-
-// ----- LATEST ARTICLES (from learn/articles.json) -----
-(async function latestArticles() {
-  const list = document.getElementById('teaser-list');
-  if (!list) return;
+(async function build() {
+  const featured = document.getElementById('featured');
+  const topics = document.getElementById('topics');
+  let articles;
   try {
     const res = await fetch('learn/articles.json', { cache: 'no-cache' });
-    const articles = (await res.json()).slice(0, 3);
-    articles.forEach(a => {
-      const link = document.createElement('a');
-      link.className = 'teaser-item';
-      link.href = `learn/article.html?a=${encodeURIComponent(a.slug)}`;
-      const cat = document.createElement('span');
-      cat.className = 'teaser-cat';
-      cat.textContent = a.category;
-      const text = document.createElement('div');
-      const h = document.createElement('h3');
-      h.textContent = a.title;
-      const p = document.createElement('p');
-      p.textContent = a.summary;
-      text.append(h, p);
-      const arrow = document.createElement('span');
-      arrow.className = 'teaser-arrow';
-      arrow.setAttribute('aria-hidden', 'true');
-      arrow.textContent = '→';
-      link.append(cat, text, arrow);
-      list.appendChild(link);
-    });
+    articles = await res.json();
   } catch (e) {
-    list.closest('section').hidden = true;
+    featured.textContent = 'Sorry, the articles could not be loaded. Please try again later.';
+    return;
   }
-})();
 
-// ----- PROJECT CARD SPOTLIGHT -----
-document.querySelectorAll('.project-card').forEach(card => {
-  card.addEventListener('pointermove', e => {
-    const r = card.getBoundingClientRect();
-    card.style.setProperty('--mx', `${e.clientX - r.left}px`);
-    card.style.setProperty('--my', `${e.clientY - r.top}px`);
+  await Promise.all(articles.map(async a => {
+    try {
+      const r = await fetch(`learn/articles/${encodeURIComponent(a.slug)}.md`, { cache: 'no-cache' });
+      const md = r.ok ? await r.text() : '';
+      a.minutes = readingTime(md);
+      a.idea = keyIdea(md);
+      a.sections = headings(md);
+    } catch { a.minutes = 1; a.idea = ''; a.sections = []; }
+  }));
+
+  if (articles.length) featured.appendChild(featuredCard(articles[0]));
+
+  // One section per category, in order of the newest article in each
+  const nav = document.getElementById('topic-nav');
+  const cats = [...new Set(articles.map(a => a.category))];
+  cats.forEach((cat, i) => {
+    const id = slugify(cat);
+    const list = articles.filter(a => a.category === cat);
+    const sec = el('section', 'topic');
+    sec.id = id;
+    sec.dataset.cat = id;
+    const head = el('div', 'topic-head');
+    const title = el('div');
+    title.append(el('p', 'topic-count', `${list.length} article${list.length === 1 ? '' : 's'}`), el('h2', null, cat));
+    head.append(title);
+    if (TOPICS[cat]) head.append(el('p', 'topic-desc', TOPICS[cat]));
+    const grid = el('div', `cards n${Math.min(list.length, 3)}`);
+    list.slice(0, 6).forEach(a => grid.appendChild(card(a, list.length === 1)));
+    const inner = el('div', 'wrap');
+    inner.append(head, grid);
+    if (list.length > 6) {
+      const more = el('a', 'topic-more', `All ${cat.toLowerCase()} articles →`);
+      more.href = 'learn/';
+      inner.append(more);
+    }
+    sec.append(inner);
+    topics.appendChild(sec);
+
+    // Add the topic to the header menu
+    const li = el('li');
+    const a = el('a', null, cat);
+    a.href = `#${id}`;
+    li.append(a);
+    nav.insertBefore(li, nav.children[i]);
   });
-});
+})();
 
 // ----- CONTACT FORM (Netlify Forms) -----
 const contactForm = document.querySelector('.contact-form');
-
 contactForm.addEventListener('submit', async function (e) {
   e.preventDefault();
   const msg = document.getElementById('form-msg');
   const button = contactForm.querySelector('button[type="submit"]');
-
   button.disabled = true;
-  msg.textContent = 'Sending...';
-
+  msg.textContent = 'Sending…';
   try {
     const response = await fetch('/', {
       method: 'POST',
@@ -244,25 +155,11 @@ contactForm.addEventListener('submit', async function (e) {
       body: new URLSearchParams(new FormData(contactForm)).toString()
     });
     if (!response.ok) throw new Error('Request failed: ' + response.status);
-    msg.textContent = '✅ Thanks! Message received. I\'ll get back to you soon.';
+    msg.textContent = 'Thank you. Your message has been sent.';
     contactForm.reset();
   } catch (err) {
-    msg.textContent = '⚠️ Sorry, your message could not be sent. Please try again later.';
+    msg.textContent = 'Sorry, your message could not be sent. Please try again later, or reach me on LinkedIn.';
   } finally {
     button.disabled = false;
   }
 });
-
-// ----- ACTIVE NAV HIGHLIGHT -----
-const sections = document.querySelectorAll('section[id]');
-const navLinks = document.querySelectorAll('.nav-links a');
-
-window.addEventListener('scroll', () => {
-  let current = '';
-  sections.forEach(section => {
-    if (window.scrollY >= section.offsetTop - 120) current = section.getAttribute('id');
-  });
-  navLinks.forEach(link => {
-    link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
-  });
-}, { passive: true });

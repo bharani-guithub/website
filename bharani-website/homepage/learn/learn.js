@@ -4,20 +4,6 @@
 // and add an entry for it at the top of learn/articles.json.
 // ============================================
 
-// ----- theme (shared with the homepage) -----
-const toggleButton = document.getElementById('theme-toggle');
-function applyTheme(dark) {
-  document.body.classList.toggle('dark-mode', dark);
-  toggleButton.textContent = dark ? '☀️' : '🌙';
-  toggleButton.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
-  localStorage.setItem('theme-v2', dark ? 'dark' : 'light');
-}
-
-// Light is the default; dark only if the visitor chose it
-applyTheme(localStorage.getItem('theme-v2') === 'dark');
-
-toggleButton.addEventListener('click', () => applyTheme(!document.body.classList.contains('dark-mode')));
-
 // ----- helpers -----
 const el = (tag, cls, text) => {
   const e = document.createElement(tag);
@@ -87,10 +73,11 @@ async function initList() {
 
   function card(a) {
     const link = el('a', 'article-card');
+    link.dataset.cat = a.category.toLowerCase().replace(/[^a-z0-9]+/g, '-');
     link.href = `article.html?a=${encodeURIComponent(a.slug)}`;
     const meta = el('div', 'card-meta');
-    meta.append(el('span', 'cat-tag', a.category), el('span', 'mono', `${a.minutes} min read`));
-    link.append(meta, el('h3', null, a.title), el('p', null, a.summary), el('span', 'read', 'Read article →'));
+    meta.append(el('span', 'cat-tag', a.category), el('span', 'mins', `${a.minutes} min read`));
+    link.append(meta, el('h3', null, a.title), el('p', null, a.summary), el('span', 'read', 'Read article'));
     return link;
   }
 
@@ -108,6 +95,7 @@ async function initArticle() {
     const i = articles.findIndex(a => a.slug === slug);
     if (i < 0) throw new Error('Article not found');
     const a = articles[i];
+    document.getElementById('post').dataset.cat = a.category.toLowerCase().replace(/[^a-z0-9]+/g, '-');
     const text = await loadText(a.slug);
 
     document.title = `${a.title} — Bharani Kumar Velakaturi`;
@@ -126,7 +114,7 @@ async function initArticle() {
     const link = (art, cls, label) => {
       const l = el('a', cls);
       l.href = `article.html?a=${encodeURIComponent(art.slug)}`;
-      l.append(el('span', 'mono', label), document.createTextNode(art.title));
+      l.append(el('span', 'nav-label', label), document.createTextNode(art.title));
       return l;
     };
     if (articles[i + 1]) nav.appendChild(link(articles[i + 1], 'prev', '← Previous'));

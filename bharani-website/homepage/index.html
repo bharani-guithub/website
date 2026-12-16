@@ -3,259 +3,73 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bharani Kumar Velakaturi</title>
-  <meta name="description" content="Bharani Kumar Velakaturi, CPA, CFE — Accountant and Auditor in Des Moines, Iowa, focused on audits, financial statement reviews, forensic accounting, and automation.">
-  <meta property="og:title" content="Bharani Kumar Velakaturi">
-  <meta property="og:description" content="CPA · CFE · Accountant &amp; Auditor — bringing clarity and integrity to financial information.">
+  <title>Bharani Kumar Velakaturi, CPA, CFE — Accounting, auditing and fraud, in plain English</title>
+  <meta name="description" content="Plain-English articles on accounting, auditing and fraud examination by Bharani Kumar Velakaturi, CPA, CFE, an accountant and auditor in Des Moines, Iowa.">
+  <meta property="og:title" content="Bharani Kumar Velakaturi, CPA, CFE">
+  <meta property="og:description" content="Plain-English articles on accounting, auditing and fraud examination.">
   <meta name="theme-color" content="#ffffff">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='800' font-size='28' fill='%23ffffff'%3EBK%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231f3a5f'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-size='30' fill='%23ffffff'%3EBK%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- ===== NAVBAR ===== -->
-  <nav class="navbar">
-    <a href="#top" class="nav-logo" aria-label="Back to top">BK<span>.</span></a>
-    <ul class="nav-links">
-      <li><a href="#about">About</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="learn/">Learn</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <button id="theme-toggle" aria-label="Switch color theme">☀️</button>
-  </nav>
-
-  <!-- ===== HERO ===== -->
-  <header class="hero" id="top">
-    <div class="hero-glow" aria-hidden="true"></div>
-
-    <div class="hero-content">
-      <p class="hero-greeting"><span class="dot"></span>CPA · CFE · Des Moines, Iowa</p>
-      <h1>Bharani Kumar<br><span class="accent-text">Velakaturi</span></h1>
-      <p class="hero-sub">Accountant &amp; Auditor at Community CPA &amp; Associates. I bring clarity and integrity to financial information, so businesses can make better, more confident decisions.</p>
-      <div class="hero-actions">
-        <a href="#experience" class="btn-primary">View Experience <span aria-hidden="true">→</span></a>
-        <a href="https://www.linkedin.com/in/bharanikumarv" class="btn-ghost" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
-      </div>
-    </div>
-
-    <!-- Strummable guitar strings -->
-    <div class="strings-wrap">
-      <svg id="strings" aria-hidden="true"></svg>
-      <div class="strings-meta">
-        <span class="mono">← strum the strings →</span>
-        <button id="sound-toggle" class="mono" aria-pressed="false">🔇 sound off</button>
-        <span class="mono" id="clock"></span>
-      </div>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="./" class="site-name" aria-label="Home">BK<span>.</span></a>
+      <nav aria-label="Main">
+        <ul class="nav-links" id="topic-nav">
+          <li><a href="learn/">All articles</a></li>
+          <li><a href="https://www.linkedin.com/in/bharanikumarv" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        </ul>
+      </nav>
     </div>
   </header>
 
-  <!-- ===== MARQUEE ===== -->
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      <span>Audit &amp; Assurance</span><i>✦</i><span>Financial Statement Reviews</span><i>✦</i><span>Forensic Accounting</span><i>✦</i><span>Fraud Risk</span><i>✦</i><span>Python Automation</span><i>✦</i><span>Power Apps</span><i>✦</i><span>Agentic AI</span><i>✦</i><span>NetSuite</span><i>✦</i><span>Data Science</span><i>✦</i>
-      <span>Audit &amp; Assurance</span><i>✦</i><span>Financial Statement Reviews</span><i>✦</i><span>Forensic Accounting</span><i>✦</i><span>Fraud Risk</span><i>✦</i><span>Python Automation</span><i>✦</i><span>Power Apps</span><i>✦</i><span>Agentic AI</span><i>✦</i><span>NetSuite</span><i>✦</i><span>Data Science</span><i>✦</i>
-    </div>
-  </div>
-
   <main>
-    <!-- ===== ABOUT ME ===== -->
-    <section class="about" id="about">
-      <div class="about-inner">
-        <div class="record reveal" aria-hidden="true">
-          <div class="record-label">BK</div>
-        </div>
-        <div class="about-content reveal">
-          <span class="section-label">01 — About me</span>
-          <h2>Numbers that make sense.</h2>
-          <p class="about-bio">
-            I'm a Certified Public Accountant (CPA) and Certified Fraud Examiner (CFE)
-            at Community CPA &amp; Associates, where I focus on accounting, audits, and
-            financial statement reviews. My fraud examination background adds another
-            layer: I look beyond whether the numbers are accurate to whether they make
-            sense, which helps me spot red flags and identify risks before they become problems.
-          </p>
-          <p class="about-bio">
-            I'm especially interested in how automation and AI are reshaping accounting work.
-            Before completing my Master's in Accounting at Bradley University,
-            I worked in audit and accounting roles at Deloitte, Netradyne, and N.S. Bhat and Co.
-            Outside of work, I play guitar and enjoy exploring the connection between creativity and numbers.
-          </p>
-          <ul class="now-list">
-            <li><span>📊</span>CPA</li>
-            <li><span>🔍</span>Certified Fraud Examiner</li>
-            <li><span>🎓</span>MS Accounting, Bradley University</li>
-            <li><span>🎸</span>Guitarist</li>
-          </ul>
-        </div>
+    <section class="masthead wrap">
+      <h1>Accounting, auditing and fraud, <em>in plain English.</em></h1>
+      <div class="byline-card">
+        <p><strong>Bharani Kumar Velakaturi, CPA, CFE.</strong> Accountant and auditor at Community CPA &amp; Associates in Des Moines, Iowa.</p>
+        <p><a href="https://www.linkedin.com/in/bharanikumarv" target="_blank" rel="noopener noreferrer">View my background on LinkedIn &rarr;</a></p>
       </div>
     </section>
 
-
-    <!-- ===== EXPERIENCE ===== -->
-    <section class="experience" id="experience">
-      <div class="section-header reveal">
-        <span class="section-label">02 — Experience</span>
-        <h2 class="section-title">Where I've worked</h2>
-      </div>
-
-      <ol class="timeline">
-        <li class="role reveal">
-          <div class="role-when mono">Jul 2025 — Present</div>
-          <div class="role-body">
-            <h3>Accountant / Auditor</h3>
-            <p class="role-org">Community CPA &amp; Associates Inc. · Des Moines, Iowa</p>
-            <ul>
-              <li>Automated bulk manual data entry with Python, significantly reducing time spent on repetitive accounting tasks.</li>
-              <li>Developed a checklist application in Power Apps to improve workflow tracking and team efficiency.</li>
-              <li>Built and experimented with AI agents using agentic AI frameworks, exploring practical automation for financial statement reviews and audits.</li>
-            </ul>
-          </div>
-        </li>
-        <li class="role reveal">
-          <div class="role-when mono">Nov 2023 — Aug 2024</div>
-          <div class="role-body">
-            <h3>Associate Manager — Accounts</h3>
-            <p class="role-org">Netradyne · Bengaluru, India</p>
-            <ul>
-              <li>Focused on improving accounting processes through better use of technology (NetSuite).</li>
-            </ul>
-          </div>
-        </li>
-        <li class="role reveal">
-          <div class="role-when mono">Jul 2022 — Sep 2023</div>
-          <div class="role-body">
-            <h3>Senior Audit Assistant</h3>
-            <p class="role-org">Deloitte · Bengaluru, India</p>
-          </div>
-        </li>
-        <li class="role reveal">
-          <div class="role-when mono">Feb 2018 — Jul 2020</div>
-          <div class="role-body">
-            <h3>Audit Assistant</h3>
-            <p class="role-org">N.S. Bhat and Co · Bengaluru, India</p>
-          </div>
-        </li>
-      </ol>
-
-      <div class="creds-grid">
-        <div class="creds-block reveal">
-          <h3 class="creds-title">Credentials &amp; education</h3>
-          <ul class="creds">
-            <li><strong>Certified Fraud Examiner (CFE)</strong><span>Association of Certified Fraud Examiners · 2026</span></li>
-            <li><strong>Certified Public Accountant (CPA)</strong><span>AICPA · 2025</span></li>
-            <li><strong>Master of Science, Accounting</strong><span>Bradley University · 2025</span></li>
-            <li><strong>PG Certificate, International Accounting &amp; Analytics</strong><span>JAGSoM · 2024</span></li>
-            <li><strong>Executive PG Programme, Data Science</strong><span>IIIT Bangalore · 2023</span></li>
-          </ul>
-        </div>
-        <div class="creds-block reveal">
-          <h3 class="creds-title">Skills</h3>
-          <div class="skill-tags">
-            <span>Audit &amp; Assurance</span><span>Financial Statement Reviews</span><span>Forensic Accounting</span>
-            <span>Fraud Risk Assessment</span><span>Python</span><span>Power Apps</span>
-            <span>Agentic AI</span><span>NetSuite</span><span>Data Science</span>
-          </div>
-        </div>
-      </div>
+    <section class="featured-wrap wrap" aria-labelledby="featured-label">
+      <p class="kicker" id="featured-label">Latest article</p>
+      <div id="featured"></div>
     </section>
 
-    <!-- ===== LEARN ===== -->
-    <section class="learn-teaser" id="learn">
-      <div class="section-header reveal">
-        <span class="section-label">03 — Learn</span>
-        <h2 class="section-title">Accounting &amp; auditing, in plain English</h2>
-        <p class="section-sub">Short, practical articles to help friends and colleagues build their skills.</p>
-      </div>
-      <div class="teaser-list" id="teaser-list"></div>
-      <div class="teaser-more reveal">
-        <a href="learn/" class="btn-ghost">Browse all articles <span aria-hidden="true">→</span></a>
-      </div>
-    </section>
+    <div id="topics"></div>
 
-    <!-- ===== PROJECTS ===== -->
-    <section class="projects" id="projects">
-      <div class="section-header reveal">
-        <span class="section-label">04 — Projects</span>
-        <h2 class="section-title">Things I've built</h2>
-        <p class="section-sub">Personal projects I build to sharpen my web development skills.</p>
-      </div>
-
-      <div class="projects-grid">
-
-        <!-- Todo App Card -->
-        <a class="project-card reveal" href="projects/todo-app/index.html" target="_blank" rel="noopener noreferrer">
-          <div class="card-preview" aria-hidden="true">
-            <div class="mock-row done"><span class="mock-check">✓</span><span class="mock-line w70"></span><span class="mock-pill high"></span></div>
-            <div class="mock-row"><span class="mock-check"></span><span class="mock-line w55"></span><span class="mock-pill mid"></span></div>
-            <div class="mock-row"><span class="mock-check"></span><span class="mock-line w80"></span><span class="mock-pill low"></span></div>
-            <div class="mock-row"><span class="mock-check"></span><span class="mock-line w40"></span><span class="mock-pill mid"></span></div>
-          </div>
-          <div class="card-body">
-            <h3>Todo App <span class="arrow" aria-hidden="true">↗</span></h3>
-            <p>A cloud-synced task manager. Add tasks, set priorities, drag to reorder — synced across all your devices with a username.</p>
-            <div class="card-tags">
-              <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Firebase</span>
-            </div>
-          </div>
-        </a>
-
-        <!-- Placeholder card -->
-        <div class="project-card coming-soon reveal">
-          <div class="card-preview soon" aria-hidden="true">
-            <span class="soon-icon">🚀</span>
-          </div>
-          <div class="card-body">
-            <h3>Coming soon</h3>
-            <p>Next project in the works. Stay tuned for new projects as I keep learning and building.</p>
-            <div class="card-tags"><span>In progress</span></div>
-          </div>
+    <section class="contact-band" id="contact">
+      <div class="wrap contact-inner">
+        <div>
+          <h2>Questions or topic ideas?</h2>
+          <p>Send a note, or reach me on <a href="https://www.linkedin.com/in/bharanikumarv" target="_blank" rel="noopener noreferrer">LinkedIn</a>.</p>
         </div>
-
-      </div>
-    </section>
-
-    <!-- ===== CONTACT ===== -->
-    <section class="contact" id="contact">
-      <div class="contact-inner">
-        <div class="section-header reveal">
-          <span class="section-label">05 — Contact</span>
-          <h2 class="section-title">Let's talk.</h2>
-          <p class="section-sub">Questions about audits, accounting, or automation, or just want to connect? Send me a message here or reach out on <a href="https://www.linkedin.com/in/bharanikumarv" target="_blank" rel="noopener noreferrer">LinkedIn</a>.</p>
-        </div>
-        <form class="contact-form reveal" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <form class="contact-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
           <input type="hidden" name="form-name" value="contact" />
           <p hidden><label>Don't fill this out: <input name="bot-field" /></label></p>
           <div class="form-row">
-            <label class="field">
-              <span>Name</span>
-              <input type="text" name="name" placeholder="Your name" required />
-            </label>
-            <label class="field">
-              <span>Email</span>
-              <input type="email" name="email" placeholder="you@example.com" required />
-            </label>
+            <label class="field"><span>Name</span><input type="text" name="name" autocomplete="name" required /></label>
+            <label class="field"><span>Email</span><input type="email" name="email" autocomplete="email" required /></label>
           </div>
-          <label class="field">
-            <span>Message</span>
-            <textarea name="message" rows="5" placeholder="What's on your mind?" required></textarea>
-          </label>
-          <button type="submit" class="btn-primary">Send Message <span aria-hidden="true">→</span></button>
+          <label class="field"><span>Message</span><textarea name="message" rows="3" required></textarea></label>
+          <button type="submit" class="button">Send message</button>
+          <p id="form-msg" class="form-msg" role="status"></p>
         </form>
-        <p id="form-msg" class="form-msg" role="status"></p>
       </div>
     </section>
   </main>
 
-  <!-- ===== FOOTER ===== -->
-  <footer class="footer">
-    <p>© 2026 Bharani Kumar Velakaturi</p>
-    <p class="footer-links">
-      <a href="https://www.linkedin.com/in/bharanikumarv" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-    </p>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>&copy; 2026 Bharani Kumar Velakaturi, CPA, CFE</p>
+      <p><a href="learn/">All articles</a> <a href="https://www.linkedin.com/in/bharanikumarv" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
+    </div>
   </footer>
 
   <script src="script.js"></script>
