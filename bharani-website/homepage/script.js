@@ -7,6 +7,7 @@
 // Short descriptions for each topic section. A new category in
 // articles.json gets its own section automatically, even without one.
 const TOPICS = {
+  Valuation:  'What a business is worth, and how valuation professionals work it out.',
   Accounting: 'The building blocks: journal entries, financial statements and the rules behind them.',
   Auditing:   'How auditors plan their work, test the numbers and reach a conclusion.',
   Fraud:      'How occupational fraud happens, and the warning signs it leaves behind.'
@@ -107,7 +108,9 @@ function card(a, wide) {
 
   // One section per category, in order of the newest article in each
   const nav = document.getElementById('topic-nav');
-  const cats = [...new Set(articles.map(a => a.category))];
+  // Known topics first, in the order listed in TOPICS; any new category follows
+  const found = new Set(articles.map(a => a.category));
+  const cats = [...Object.keys(TOPICS).filter(c => found.has(c)), ...[...found].filter(c => !TOPICS[c])];
   cats.forEach((cat, i) => {
     const id = slugify(cat);
     const list = articles.filter(a => a.category === cat);

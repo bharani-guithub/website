@@ -46,7 +46,9 @@ async function initList() {
     a.minutes = readingTime(a.text);
   }));
 
-  const categories = ['All', ...new Set(articles.map(a => a.category))];
+  const ORDER = ['Valuation', 'Accounting', 'Auditing', 'Fraud'];
+  const found = new Set(articles.map(a => a.category));
+  const categories = ['All', ...ORDER.filter(c => found.has(c)), ...[...found].filter(c => !ORDER.includes(c))];
   let active = 'All';
   categories.forEach(c => {
     const b = el('button', 'chip', c);

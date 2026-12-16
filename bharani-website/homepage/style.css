@@ -22,6 +22,7 @@
   --c-accounting: #1f3a5f;  --t-accounting: #eef2f7;
   --c-auditing:   #2c5a4b;  --t-auditing:   #edf3f0;
   --c-fraud:      #7a2e2b;  --t-fraud:      #f7efed;
+  --c-valuation:  #6b4e16;  --t-valuation:  #f7f2e7;
 
   --wrap: 1120px;
 }
@@ -51,6 +52,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 [data-cat="accounting"] { --c: var(--c-accounting); --t: var(--t-accounting); }
 [data-cat="auditing"]   { --c: var(--c-auditing);   --t: var(--t-auditing); }
 [data-cat="fraud"]      { --c: var(--c-fraud);      --t: var(--t-fraud); }
+[data-cat="valuation"]  { --c: var(--c-valuation);  --t: var(--t-valuation); }
 
 /* ===== HEADER ===== */
 .site-header { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,0.97); border-bottom: 1px solid var(--rule); }
