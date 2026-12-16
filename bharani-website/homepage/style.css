@@ -1,5 +1,5 @@
 /* ============================================
-   style.css — Bharani Kumar Velakaturi
+   style.css — Bharani Kumar
    Shared by the homepage and the article pages.
    ============================================ */
 
@@ -146,6 +146,18 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .topic-more { display: inline-block; margin-top: 24px; font-weight: 600; color: var(--c); text-decoration: none; }
 .topic-more:hover { text-decoration: underline; }
 
+/* ===== ABOUT ===== */
+.about-band { padding: 72px 0; border-top: 1px solid var(--rule); background: var(--bg-soft); }
+.about-inner { display: grid; grid-template-columns: 1fr 1.6fr; gap: 56px; }
+.about-band h2 { font-family: var(--serif); font-weight: 600; font-size: 1.7rem; line-height: 1.2; }
+.about-text { color: var(--body); display: grid; gap: 20px; max-width: 40em; }
+.about-text a { font-weight: 600; text-decoration: none; }
+.about-text a:hover { text-decoration: underline; }
+.facts { display: grid; gap: 10px; border-top: 1px solid var(--rule); padding-top: 18px; }
+.facts div { display: grid; grid-template-columns: 120px 1fr; gap: 16px; }
+.facts dt { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
+.facts dd { color: var(--text); }
+
 /* ===== CONTACT ===== */
 .contact-band { padding: 72px 0; border-top: 1px solid var(--rule); }
 .contact-inner { display: grid; grid-template-columns: 1fr 1.6fr; gap: 56px; }
@@ -189,7 +201,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   .card.wide { gap: 32px; }
   .topic-head { grid-template-columns: 1fr; gap: 12px; }
   .topic-desc { justify-self: start; }
-  .contact-inner { grid-template-columns: 1fr; gap: 24px; }
+  .contact-inner, .about-inner { grid-template-columns: 1fr; gap: 24px; }
 }
 @media (max-width: 640px) {
   .header-inner { flex-direction: column; justify-content: center; height: auto; padding: 12px 0; gap: 6px; }
@@ -199,4 +211,5 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   .card-side { border-left: none; border-top: 1px solid var(--rule); padding: 16px 0 0; }
   .topic { padding: 52px 0 56px; }
   .form-row { grid-template-columns: 1fr; }
+  .facts div { grid-template-columns: 1fr; gap: 2px; }
 }

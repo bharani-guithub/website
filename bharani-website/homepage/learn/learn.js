@@ -98,7 +98,7 @@ async function initArticle() {
     document.getElementById('post').dataset.cat = a.category.toLowerCase().replace(/[^a-z0-9]+/g, '-');
     const text = await loadText(a.slug);
 
-    document.title = `${a.title} — Bharani Kumar Velakaturi`;
+    document.title = `${a.title} — Bharani Kumar`;
     const desc = document.createElement('meta');
     desc.name = 'description';
     desc.content = a.summary;

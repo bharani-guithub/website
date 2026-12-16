@@ -1,5 +1,5 @@
 // ============================================
-// script.js — Bharani Kumar Velakaturi
+// script.js — Bharani Kumar
 // Builds the homepage from learn/articles.json:
 // the newest article is featured, then one section per category.
 // ============================================
