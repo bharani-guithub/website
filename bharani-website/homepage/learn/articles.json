@@ -1,5 +1,33 @@
 [
   {
+    "slug": "standards-of-value",
+    "title": "Fair Market Value, Fair Value, Investment Value: Why One Business Can Have Three Prices",
+    "category": "Valuation",
+    "summary": "The same company can be worth different amounts to different people. The standard of value explains why, and which one applies when.",
+    "date": "2026-12-16"
+  },
+  {
+    "slug": "revenue-recognition-606",
+    "title": "Revenue Recognition Under ASC 606: The Five Steps, With an Example",
+    "category": "Accounting",
+    "summary": "Why a $120,000 sale isn't always $120,000 of revenue this year: the five steps of ASC 606 applied to a real-world software deal.",
+    "date": "2026-12-16"
+  },
+  {
+    "slug": "audit-materiality",
+    "title": "Materiality: How Auditors Decide What Matters",
+    "category": "Auditing",
+    "summary": "Overall materiality, performance materiality and the clearly trivial threshold, plus why a small error can still be material.",
+    "date": "2026-12-16"
+  },
+  {
+    "slug": "shell-company-schemes",
+    "title": "Shell Company Schemes: How Fake Vendors Get Paid",
+    "category": "Fraud",
+    "summary": "How employees bill their own companies through fictitious vendors, the red flags they leave, and simple data tests that catch them.",
+    "date": "2026-12-16"
+  },
+  {
     "slug": "vs-section-100",
     "title": "VS Section 100: The Ground Rules for Valuing a Business",
     "category": "Valuation",
