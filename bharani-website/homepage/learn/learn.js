@@ -110,7 +110,7 @@ async function initArticle() {
     const a = articles[i];
     const text = await loadText(a.slug);
 
-    document.title = `${a.title} — Bharani Kumar Velakaturi`;
+    document.title = `${a.title} — Bharani Kumar`;
     const desc = document.createElement('meta');
     desc.name = 'description';
     desc.content = a.summary;

@@ -1,5 +1,5 @@
 // ============================================
-// script.js — Bharani Kumar Velakaturi
+// script.js — Bharani Kumar
 // ============================================
 
 // ----- CLOCK -----
