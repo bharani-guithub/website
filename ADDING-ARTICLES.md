@@ -1,6 +1,11 @@
 # Adding an article to the Learn section
 
-Articles live in `bharani-website/homepage/learn/`. Adding one takes two steps, and you can do both in the GitHub website without any tools.
+Articles live in `bharani-website/homepage/learn/`. Adding one takes three steps, and you can do all of them in the GitHub website without any tools.
+
+## The weekly routine
+
+- **During the week:** add each new article to the `drafts` branch. Netlify builds a free preview of that branch (no credits used), so you can read each article on the preview link before it goes live.
+- **Once a week:** merge `drafts` into `main` (on GitHub: Pull requests → New → base `main`, compare `drafts` → Create → Merge). That's one production publish for the whole week's articles.
 
 ## 1. Write the article
 
@@ -24,6 +29,10 @@ Normal text, with **bold** for key terms.
 |---|---|---|
 | Cash | 1,000 | |
 | Revenue | | 1,000 |
+
+## Key takeaways
+
+- Three to five short bullet points.
 ```
 
 ## 2. List the article
@@ -41,9 +50,27 @@ Open `learn/articles.json` and add an entry at the **top** of the list (the newe
 ```
 
 - `slug` must match the file name, without `.md`.
-- `category` can be an existing one (Accounting, Auditing, Fraud) or a new one; a new filter button appears automatically.
+- `category` is one of the topics: Accounting, Valuation, Auditing, Fraud. A new category gets a filter button and homepage section automatically (it uses the default navy color until a color is added for it in `style.css`).
 - Keep the comma between entries, and no comma after the last one.
 
-Commit to the `main` branch, and Netlify publishes it within a couple of minutes. Reading time is calculated automatically, and the three newest articles show on the homepage.
+## 3. Put it in the reading order
 
-Tip: each publish uses some of Netlify's free monthly credits, so add several articles in one commit when you can.
+Open `learn/series.json`. Each topic has a list of article slugs **in the order a reader should read them**. Add the new slug where it belongs:
+
+```json
+"Accounting": [
+  "debits-and-credits",
+  "bank-reconciliations",
+  "revenue-recognition-606"
+]
+```
+
+- Put it **anywhere** in the list: at the end, or between two existing articles if it's a building block they need. Part numbers ("Part 2 of 3") and the Previous / Next links update automatically, so nothing else ever needs renumbering.
+- `path` at the top sets the order of the topics themselves (Accounting → Valuation → Auditing → Fraud). When a reader finishes the last article in a topic, "Next" takes them to Part 1 of the next topic.
+- An article you forget to add here still shows on the site; it just has no part number and sorts last in its topic.
+
+## How readers see the order
+
+- Each article shows "Part X of Y" next to its topic, and Previous / Next follow the reading order.
+- On the All articles page, "All" lists newest first; picking a topic lists that topic in reading order.
+- On the homepage, each topic section lists its articles in reading order. The featured article is always the newest.

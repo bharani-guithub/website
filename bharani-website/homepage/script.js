@@ -104,6 +104,17 @@ function card(a, wide) {
     } catch { a.minutes = 1; a.idea = ''; a.sections = []; }
   }));
 
+  // Reading order within each topic, from learn/series.json
+  let series = {};
+  try {
+    const r = await fetch('learn/series.json', { cache: 'no-cache' });
+    if (r.ok) series = (await r.json()).series || {};
+  } catch {}
+  const partOf = a => {
+    const i = (series[a.category] || []).indexOf(a.slug);
+    return i < 0 ? 1e9 : i;
+  };
+
   if (articles.length) featured.appendChild(featuredCard(articles[0]));
 
   // One section per category, in order of the newest article in each
@@ -113,7 +124,8 @@ function card(a, wide) {
   const cats = [...Object.keys(TOPICS).filter(c => found.has(c)), ...[...found].filter(c => !TOPICS[c])];
   cats.forEach((cat, i) => {
     const id = slugify(cat);
-    const list = articles.filter(a => a.category === cat);
+    // Part 1 first; articles not yet in series.json go last
+    const list = articles.filter(a => a.category === cat).sort((a, b) => partOf(a) - partOf(b));
     const sec = el('section', 'topic');
     sec.id = id;
     sec.dataset.cat = id;

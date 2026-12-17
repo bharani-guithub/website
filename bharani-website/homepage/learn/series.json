@@ -1,0 +1,21 @@
+{
+  "path": ["Accounting", "Valuation", "Auditing", "Fraud"],
+  "series": {
+    "Accounting": [
+      "debits-and-credits",
+      "revenue-recognition-606"
+    ],
+    "Valuation": [
+      "vs-section-100",
+      "standards-of-value"
+    ],
+    "Auditing": [
+      "audit-risk-model",
+      "audit-materiality"
+    ],
+    "Fraud": [
+      "fraud-triangle",
+      "shell-company-schemes"
+    ]
+  }
+}

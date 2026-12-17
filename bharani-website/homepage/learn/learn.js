@@ -1,7 +1,8 @@
 // ============================================
 // learn.js — article list and article pages
-// To add an article: put a Markdown file in learn/articles/
-// and add an entry for it at the top of learn/articles.json.
+// To add an article: put a Markdown file in learn/articles/,
+// add an entry for it at the top of learn/articles.json, and
+// put its slug in the right place in learn/series.json.
 // ============================================
 
 // ----- helpers -----
@@ -20,6 +21,38 @@ async function loadArticles() {
   if (!res.ok) throw new Error('Could not load articles.json');
   return res.json();
 }
+// Reading order. series.json lists each topic's articles in the order
+// to read them, and "path" lists the topics in order. Articles that
+// aren't in series.json yet still work; they just have no part number.
+async function loadSeries() {
+  try {
+    const res = await fetch('series.json', { cache: 'no-cache' });
+    if (!res.ok) throw new Error();
+    const data = await res.json();
+    return { path: data.path || [], series: data.series || {} };
+  } catch { return { path: [], series: {} }; }
+}
+// Adds a.part and a.of to each article that appears in its topic's series
+function applySeries(articles, data) {
+  articles.forEach(a => {
+    const list = data.series[a.category] || [];
+    const i = list.indexOf(a.slug);
+    if (i >= 0) { a.part = i + 1; a.of = list.filter(s => articles.some(x => x.slug === s)).length; }
+  });
+}
+// The full reading path: every topic in order, each topic's articles in order
+function readingPath(articles, data) {
+  const bySlug = new Map(articles.map(a => [a.slug, a]));
+  const cats = [...data.path, ...Object.keys(data.series).filter(c => !data.path.includes(c))];
+  const out = [];
+  cats.forEach(c => (data.series[c] || []).forEach(slug => {
+    const a = bySlug.get(slug);
+    if (a && a.category === c && !out.includes(a)) out.push(a);
+  }));
+  return out;
+}
+const partLabel = a => a.part ? `Part ${a.part} of ${a.of}` : null;
+
 async function loadText(slug) {
   const res = await fetch(`articles/${encodeURIComponent(slug)}.md`, { cache: 'no-cache' });
   if (!res.ok) throw new Error('Article not found');
@@ -33,9 +66,10 @@ async function initList() {
   const search = document.getElementById('search');
   const empty = document.getElementById('empty');
 
-  let articles;
+  let articles, seriesData;
   try {
-    articles = await loadArticles();
+    [articles, seriesData] = await Promise.all([loadArticles(), loadSeries()]);
+    applySeries(articles, seriesData);
   } catch (e) {
     list.textContent = 'Sorry, the articles could not be loaded. Please try again later.';
     return;
@@ -69,6 +103,8 @@ async function initList() {
       (active === 'All' || a.category === active) &&
       (!q || [a.title, a.summary, a.category, a.text].join(' ').toLowerCase().includes(q))
     );
+    // A single topic shows in reading order (Part 1 first); "All" stays newest first
+    if (active !== 'All') shown.sort((a, b) => (a.part || 1e9) - (b.part || 1e9));
     list.replaceChildren(...shown.map(card));
     empty.hidden = shown.length > 0;
   }
@@ -78,7 +114,9 @@ async function initList() {
     link.dataset.cat = a.category.toLowerCase().replace(/[^a-z0-9]+/g, '-');
     link.href = `article.html?a=${encodeURIComponent(a.slug)}`;
     const meta = el('div', 'card-meta');
-    meta.append(el('span', 'cat-tag', a.category), el('span', 'mins', `${a.minutes} min read`));
+    meta.append(el('span', 'cat-tag', a.category));
+    if (a.part) meta.append(el('span', 'mins', partLabel(a)));
+    meta.append(el('span', 'mins', `${a.minutes} min read`));
     link.append(meta, el('h3', null, a.title), el('p', null, a.summary), el('span', 'read', 'Read article'));
     return link;
   }
@@ -93,7 +131,8 @@ async function initArticle() {
   const body = document.getElementById('post-body');
 
   try {
-    const articles = await loadArticles();
+    const [articles, seriesData] = await Promise.all([loadArticles(), loadSeries()]);
+    applySeries(articles, seriesData);
     const i = articles.findIndex(a => a.slug === slug);
     if (i < 0) throw new Error('Article not found');
     const a = articles[i];
@@ -108,10 +147,14 @@ async function initArticle() {
 
     titleEl.textContent = a.title;
     const meta = document.getElementById('post-meta');
-    meta.append(el('span', 'cat-tag', a.category), el('span', null, formatDate(a.date)), el('span', null, `${readingTime(text)} min read`));
+    meta.append(el('span', 'cat-tag', a.category));
+    if (a.part) meta.append(el('span', null, partLabel(a)));
+    meta.append(el('span', null, formatDate(a.date)), el('span', null, `${readingTime(text)} min read`));
     body.innerHTML = marked.parse(text);
 
-    // Newer / older article links (list is newest first)
+    // Previous / next in the reading path. At the end of one topic, "Next"
+    // goes to Part 1 of the next topic. Articles not in series.json fall
+    // back to newer / older by date (articles.json is newest first).
     const nav = document.getElementById('post-nav');
     const link = (art, cls, label) => {
       const l = el('a', cls);
@@ -119,8 +162,20 @@ async function initArticle() {
       l.append(el('span', 'nav-label', label), document.createTextNode(art.title));
       return l;
     };
-    if (articles[i + 1]) nav.appendChild(link(articles[i + 1], 'prev', '← Previous'));
-    if (articles[i - 1]) nav.appendChild(link(articles[i - 1], 'next', 'Next →'));
+    const path = readingPath(articles, seriesData);
+    const p = path.indexOf(a);
+    let prev, next, prevLabel = '← Previous', nextLabel = 'Next →';
+    if (p >= 0) {
+      prev = path[p - 1];
+      next = path[p + 1];
+      if (prev && prev.category !== a.category) prevLabel = `← Previous topic: ${prev.category}`;
+      if (next && next.category !== a.category) nextLabel = `Next topic: ${next.category} →`;
+    } else {
+      prev = articles[i + 1];
+      next = articles[i - 1];
+    }
+    if (prev) nav.appendChild(link(prev, 'prev', prevLabel));
+    if (next) nav.appendChild(link(next, 'next', nextLabel));
   } catch (e) {
     titleEl.textContent = 'Article not found';
     body.replaceChildren(el('p', null, 'Sorry, that article could not be found. '));
