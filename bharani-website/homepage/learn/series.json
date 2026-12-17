@@ -1,21 +1,30 @@
 {
-  "path": ["Accounting", "Valuation", "Auditing", "Fraud"],
+  "path": [
+    "Accounting",
+    "Valuation",
+    "Auditing",
+    "Fraud"
+  ],
   "series": {
     "Accounting": [
       "debits-and-credits",
+      "how-financial-statements-connect",
       "revenue-recognition-606"
     ],
     "Valuation": [
       "vs-section-100",
-      "standards-of-value"
+      "standards-of-value",
+      "three-valuation-approaches"
     ],
     "Auditing": [
       "audit-risk-model",
-      "audit-materiality"
+      "audit-materiality",
+      "audit-assertions"
     ],
     "Fraud": [
       "fraud-triangle",
-      "shell-company-schemes"
+      "shell-company-schemes",
+      "benfords-law"
     ]
   }
 }

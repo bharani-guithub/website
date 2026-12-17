@@ -1,5 +1,33 @@
 [
   {
+    "slug": "how-financial-statements-connect",
+    "title": "How the Three Financial Statements Connect",
+    "category": "Accounting",
+    "summary": "Why a business can earn $30,000 of profit and have only $1,000 more cash: how the income statement, balance sheet and cash flow statement tie together.",
+    "date": "2026-12-17"
+  },
+  {
+    "slug": "three-valuation-approaches",
+    "title": "The Income, Market and Asset Approaches: Three Ways to Value a Business",
+    "category": "Valuation",
+    "summary": "How valuation analysts build a value from cash flow, comparable sales and net assets, and how they reconcile three different answers.",
+    "date": "2026-12-17"
+  },
+  {
+    "slug": "audit-assertions",
+    "title": "Audit Assertions: What Auditors Are Really Testing",
+    "category": "Auditing",
+    "summary": "Existence, completeness, cutoff and the rest: the claims behind every number, and why the direction of testing matters.",
+    "date": "2026-12-17"
+  },
+  {
+    "slug": "benfords-law",
+    "title": "Benford's Law: Spotting Fraud in the First Digit",
+    "category": "Fraud",
+    "summary": "Why about 30% of natural numbers start with 1, how invented numbers break the pattern, and how to use a first-digit test on invoices.",
+    "date": "2026-12-17"
+  },
+  {
     "slug": "standards-of-value",
     "title": "Fair Market Value, Fair Value, Investment Value: Why One Business Can Have Three Prices",
     "category": "Valuation",
